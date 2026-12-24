@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传奇版本库商业版_源码授权_正版引擎搭建</title>
+<meta name="description" content="传奇版本库商业版提供正版授权源码、完整脚本资源与稳定引擎支持，覆盖三端互通、多人同屏与安全防护，助力服主快速搭建长期稳定的传奇游戏服务。">
+<meta name="keywords" content="传奇版本库商业版,传奇版本库,商业版源码,传奇商业版本,传奇引擎授权">
+<meta name="author" content="传奇版本库商业版">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="传奇版本库商业版_源码授权_正版引擎搭建">
+<meta property="og:description" content="传奇版本库商业版提供正版授权源码、完整脚本资源与稳定引擎支持，覆盖三端互通与安全防护。">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#org",
+      "name": "传奇版本库商业版",
+      "url": "https://example.com/",
+      "description": "传奇版本库商业版提供正版授权源码、完整脚本资源与稳定引擎支持。",
+      "logo": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=200&q=60",
+      "slogan": "商业版授权，长期稳定运行"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#site",
+      "url": "https://example.com/",
+      "name": "传奇版本库商业版",
+      "inLanguage": "zh-CN",
+      "publisher": {"@id": "https://example.com/#org"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "传奇版本库商业版与普通免费版本的区别是什么？",
+          "acceptedAnswer": {"@type": "Answer", "text": "商业版在授权范围、脚本完整度、引擎稳定性与安全防护上均有显著提升，并附带动线问题响应与版本更新服务。"}
+        },
+        {
+          "@type": "Question",
+          "name": "购买后能否用于商业运营？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可以在授权范围内用于商业运营，包含三端互通部署与自定义活动配置，具体范围以授权证书标注为准。"}
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些引擎与数据库环境？",
+          "acceptedAnswer": {"@type": "Answer", "text": "支持主流传奇引擎与常见数据库组合，提供标准安装脚本与迁移说明。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#12181f;
+    --ink-2:#1e2833;
+    --paper:#f4f6f9;
+    --paper-2:#e9eef4;
+    --primary:#0f5e6e;
+    --primary-2:#12809a;
+    --accent:#d98a1f;
+    --accent-2:#f4b23f;
+    --text:#1b2530;
+    --muted:#5d6b7a;
+    --line:#d6dee7;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 28px rgba(18,24,31,.10);
+    --shadow-lg:0 20px 48px rgba(18,24,31,.18);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    line-height:1.7;
+    font-size:clamp(15px,0.95vw + 12px,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--primary);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.01em;}
+  h1{font-size:clamp(1.7rem,3.4vw,2.7rem);}
+  h2{font-size:clamp(1.35rem,2.3vw,2rem);}
+  h3{font-size:clamp(1.05rem,1.4vw,1.25rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(var(--maxw),92vw);margin:0 auto;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  :focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px;}
+
+  /* ===== 顶部条 ===== */
+  .topbar{background:var(--ink);color:#c9d6e2;font-size:.82rem;}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;align-items:center;padding:.5rem 0;}
+  .topbar strong{color:var(--accent-2);font-weight:600;}
+
+  /* ===== 头部导航 ===== */
+  header.site{position:sticky;top:0;z-index:60;background:rgba(244,246,249,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.02em;}
+  .logo .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;color:#fff;font-size:1.05rem;font-weight:800;box-shadow:var(--shadow);}
+  .logo span{max-width:14ch;}
+  nav.main{display:flex;align-items:center;gap:.2rem;}
+  nav.main a{padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:.93rem;transition:background .2s,color .2s;}
+  nav.main a:hover,nav.main a:focus-visible{background:var(--primary);color:#fff;text-decoration:none;}
+  nav.main a.is-active{color:var(--primary);background:#e2f1f4;}
+  .nav-toggle{display:none;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:.5rem .8rem;font-size:.95rem;font-weight:700;cursor:pointer;}
+  .nav-toggle:hover{background:var(--primary);}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;background:linear-gradient(150deg,#0e1f28 0%,#0f5e6e 58%,#12809a 100%);color:#eef6f9;overflow:hidden;}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(650px 320px at 82% 12%,rgba(244,178,63,.26),transparent 70%);pointer-events:none;}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4rem 0 4.4rem;}
+  .badge{display:inline-block;background:rgba(244,178,63,.18);border:1px solid rgba(244,178,63,.55);color:var(--accent-2);font-size:.8rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;}
+  .hero h1{color:#fff;}
+  .hero h1 em{font-style:normal;color:var(--accent-2);}
+  .hero p.lead{color:#cfe3ea;font-size:1.03rem;max-width:56ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{display:inline-block;padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s,color .2s;font-family:inherit;}
+  .btn-primary{background:var(--accent);color:#1a1305;box-shadow:0 8px 22px rgba(217,138,31,.38);}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);text-decoration:none;}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent;}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;}
+  .hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.18);}
+  .hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.2rem;max-width:520px;}
+  .hero-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.7rem .8rem;}
+  .hero-stats b{display:block;font-size:1.2rem;color:var(--accent-2);}
+  .hero-stats small{color:#c9e2ea;font-size:.78rem;letter-spacing:.02em;}
+
+  /* ===== 通用区块 ===== */
+  section{padding:3.6rem 0;}
+  .sec-head{max-width:70ch;margin-bottom:2rem;}
+  .sec-tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-2);margin-bottom:.5rem;}
+  .sec-head p{color:var(--muted);}
+  .bg-white{background:#fff;}
+  .bg-tint{background:var(--paper-2);}
+
+  /* ===== 卡片网格 ===== */
+  .grid{display:grid;gap:1.3rem;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;}
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--primary-2);}
+  .card .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e2f1f4;color:var(--primary);font-weight:800;font-size:1.1rem;margin-bottom:.8rem;}
+  .card h3{margin-bottom:.4rem;}
+  .card p{color:var(--muted);font-size:.94rem;margin:0;}
+  .card .meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+  .tag{font-size:.75rem;font-weight:700;color:var(--primary);background:#e6f3f6;border:1px solid #cbe4ea;padding:.18rem .6rem;border-radius:999px;}
+
+  /* ===== 筛选 ===== */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;}
+  .filter-bar input[type=search]{flex:1 1 240px;min-width:0;padding:.62rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--text);}
+  .filter-bar input[type=search]:focus{border-color:var(--primary-2);outline:none;box-shadow:0 0 0 3px rgba(18,128,154,.16);}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--ink-2);padding:.45rem .95rem;border-radius:999px;font-size:.86rem;font-weight:700;cursor:pointer;transition:background .18s,color .18s,border-color .18s;font-family:inherit;}
+  .chip:hover{border-color:var(--primary-2);color:var(--primary);}
+  .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .filter-empty{display:none;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:1.6rem;text-align:center;color:var(--muted);}
+  .filter-empty.show{display:block;}
+
+  /* ===== 版本展示卡（列表） ===== */
+  .ver-list{display:grid;gap:1.1rem;}
+  .ver{display:grid;grid-template-columns:180px 1fr;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .22s,transform .22s,border-color .22s;}
+  .ver:hover{box-shadow:var(--shadow);border-color:var(--primary-2);transform:translateY(-3px);}
+  .ver img{width:100%;height:100%;min-height:150px;object-fit:cover;}
+  .ver .body{padding:1.1rem 1.3rem 1.2rem;}
+  .ver h3{margin-bottom:.35rem;}
+  .ver p{color:var(--muted);font-size:.93rem;margin-bottom:.7rem;}
+  .ver .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;justify-content:space-between;}
+  .ver .row .left{display:flex;flex-wrap:wrap;gap:.4rem;}
+  .act{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:.35rem;font-family:inherit;transition:all .18s;}
+  .act:hover{border-color:var(--primary-2);color:var(--primary);}
+  .act.liked{background:#fdeee2;border-color:var(--accent);color:#a8650f;}
+  .act.saved{background:#e2f1f4;border-color:var(--primary-2);color:var(--primary);}
+
+  /* ===== 流程 ===== */
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;position:relative;transition:border-color .2s,box-shadow .2s;}
+  .step:hover{border-color:var(--primary-2);box-shadow:var(--shadow);}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);display:block;font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:.4rem;}
+  .step h3{font-size:1.02rem;}
+  .step p{color:var(--muted);font-size:.9rem;margin:0;}
+
+  /* ===== 对比表 ===== */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;}
+  table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem;}
+  thead th{background:var(--ink);color:#e6eef5;text-align:left;padding:.85rem 1rem;font-weight:700;white-space:nowrap;}
+  tbody th{text-align:left;padding:.8rem 1rem;color:var(--ink);font-weight:700;white-space:nowrap;background:#f8fafc;}
+  tbody td{padding:.8rem 1rem;border-top:1px solid var(--line);color:var(--muted);}
+  tbody tr:hover td,tbody tr:hover th{background:#f1f8fa;}
+
+  /* ===== 动态/资讯 ===== */
+  .news-list{display:grid;gap:.9rem;}
+  .news-item{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;align-items:flex-start;transition:border-color .2s,box-shadow .2s;}
+  .news-item:hover{border-color:var(--primary-2);box-shadow:var(--shadow);}
+  .news-date{flex:0 0 auto;text-align:center;background:#e2f1f4;color:var(--primary);border-radius:10px;padding:.5rem .7rem;font-weight:800;line-height:1.1;}
+  .news-date span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--primary-2);}
+  .news-item h3{font-size:1rem;margin-bottom:.25rem;}
+  .news-item p{font-size:.9rem;color:var(--muted);margin:0;}
+
+  /* ===== FAQ ===== */
+  .faq{display:grid;gap:.7rem;}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;transition:border-color .2s,box-shadow .2s;}
+  .faq details[open]{border-color:var(--primary-2);box-shadow:var(--shadow);}
+  .faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";color:var(--accent);font-size:1.3rem;font-weight:800;transition:transform .2s;}
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq p{color:var(--muted);font-size:.93rem;padding-bottom:.9rem;margin:0;}
+
+  /* ===== CTA ===== */
+  .cta{background:linear-gradient(135deg,var(--ink) 0%,var(--primary) 100%);color:#eef6f9;border-radius:var(--radius);padding:2.4rem 2rem;display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;}
+  .cta h2{color:#fff;}
+  .cta p{color:#cfe3ea;margin:0;}
+  .cta-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:1.1rem;}
+  .cta-box ul{display:grid;gap:.4rem;font-size:.9rem;color:#dcecf1;}
+  .cta-box li::before{content:"✓";color:var(--accent-2);margin-right:.45rem;font-weight:800;}
+
+  /* ===== 页脚 ===== */
+  footer.site{background:var(--ink);color:#9fb3c3;padding:2.6rem 0 1.4rem;margin-top:2rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr .9fr;gap:1.6rem;}
+  footer.site h3{color:#fff;font-size:.95rem;margin-bottom:.8rem;}
+  footer.site a{color:#9fb3c3;font-size:.9rem;}
+  footer.site a:hover{color:var(--accent-2);}
+  footer.site li{padding:.18rem 0;}
+  .foot-logo{color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:.6rem;display:block;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-size:.82rem;}
+
+  /* ===== 浮动工具 ===== */
+  .to-top{position:fixed;right:1rem;bottom:1rem;z-index:70;background:var(--primary);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s,background .2s;transform:translateY(8px);}
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .to-top:hover{background:var(--primary-2);}
+  .toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:1024px){
+    .hero .wrap{grid-template-columns:1fr;padding:3rem 0 3.2rem;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .cta{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .topbar .wrap{flex-direction:column;align-items:flex-start;gap:.2rem;}
+    .nav-toggle{display:inline-block;}
+    nav.main{position:absolute;left:4vw;right:4vw;top:100%;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:.6rem;gap:.25rem;display:none;}
+    nav.main.open{display:flex;}
+    nav.main a{padding:.7rem .9rem;border-radius:10px;}
+    header.site .nav-wrap{position:relative;}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .ver{grid-template-columns:1fr;}
+    .ver img{height:170px;}
+    section{padding:2.6rem 0;}
+    .hero-stats{grid-template-columns:1fr 1fr;max-width:none;}
+    .cta{padding:1.8rem 1.2rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .news-item{flex-direction:column;gap:.6rem;}
+    .news-date{display:flex;gap:.4rem;align-items:baseline;}
+    .news-date span{display:inline;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>商业版授权</strong> · 正版引擎 · 长期维护 · 技术响应</span>
+    <span>更新日期 2026-12-24</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-wrap">
+    <div class="navbar">
+      <a href="#top" class="logo"><span class="mark" aria-hidden="true">商</span><span>传奇版本库商业版</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+      <nav class="main" id="mainNav" aria-label="主导航">
+        <a href="#advantage">核心优势</a>
+        <a href="#versions">商业版库</a>
+        <a href="#process">交付流程</a>
+        <a href="#compare">版本对比</a>
+        <a href="#news">动态资讯</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">获取授权</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div>
+        <span class="badge">正版授权 · 一个账号一套授权</span>
+        <h1 id="heroTitle">传奇版本库商业版<br><em>让每一份源码都可交付、可运维</em></h1>
+        <p class="lead">传奇版本库商业版面向游戏服务运营者，提供经过整理的商业版源码、完整脚本资源、稳定引擎组件与安全防护模块。所有内容均可按授权范围用于自己搭建与运营，配套安装文档、迁移说明与长时间技术跟进，帮助服主把精力放在内容与玩家运营上。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#versions">查看商业版库</a>
+          <a class="btn btn-ghost" href="#contact">咨询授权方案</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1200+</b><small>商业版整包</small></div>
+          <div><b>6 大</b><small>引擎适配</small></div>
+          <div><b>7×12</b><small>技术响应</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="传奇版本库商业版部署环境与服务器机柜示意" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 核心优势 -->
+  <section id="advantage" class="bg-white" aria-labelledby="advTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Advantage</span>
+        <h2 id="advTitle">为什么选择传奇版本库商业版</h2>
+        <p>相比零散流传的免费资源，传奇版本库商业版在完整性、授权合规、引擎稳定性与后续维护四个维度做了系统整理，减少反复试错与二次修补的时间成本。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">授</div>
+          <h3>授权清晰，可追溯</h3>
+          <p>每套资源附带授权说明与版本编号，明确可部署范围、更新周期与支持方式，避免运营后期因版权争议被迫下线。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">全</div>
+          <h3>脚本完整可运行</h3>
+          <p>商业版整包包含地图、怪物、装备掉落、活动与任务脚本，NPC 对话与触发逻辑经过逐条校验，减少缺件导致的运行中断。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">稳</div>
+          <h3>引擎与数据库适配</h3>
+          <p>按主流引擎版本做兼容处理，数据库表结构统一规划，支持常规并发场景下的读写优化，方便后续扩容与数据迁移。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">防</div>
+          <h3>安全模块开箱可用</h3>
+          <p>内置登录校验、异常脚本检测、复制装备防护与日志审计等模块，降低被批量扫描与数据篡改的风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">三</div>
+          <h3>三端互通与体验统一</h3>
+          <p>PC 与移动端共用同一套配置与玩法逻辑，界面布局针对不同分辨率适配，玩家跨端登录时角色与背包数据保持一致。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">维</div>
+          <h3>持续更新与文档</h3>
+          <p>商业版用户可获得阶段性版本更新与部署文档，包含常见报错排查、端口规划与备份恢复建议，减少运维摸索。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商业版库 -->
+  <section id="versions" aria-labelledby="verTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Library</span>
+        <h2 id="verTitle">传奇版本库商业版资源分区</h2>
+        <p>按玩法类型与引擎适配整理商业版资源，可通过下方搜索与标签筛选快速定位。每条记录均可展开查看脚本范围、适配引擎与更新情况。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="商业版资源筛选">
+        <label class="sr-only" for="searchInput">搜索商业版资源</label>
+        <input type="search" id="searchInput" placeholder="搜索版本名称、玩法或引擎，例如：三端 / 复古 / 单职业" autocomplete="off">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="三端" aria-pressed="false">三端互通</button>
+        <button class="chip" data-filter="复古" aria-pressed="false">复古经典</button>
+        <button class="chip" data-filter="单职业" aria-pressed="false">单职业</button>
+        <button class="chip" data-filter="合击" aria-pressed="false">合击</button>
+      </div>
+
+      <p class="filter-empty" id="filterEmpty">没有匹配的商业版资源，请更换关键词或重置标签。</p>
+
+      <div class="ver-list" id="verList">
+        <article class="ver" data-tags="三端 复古" data-keywords="三端 复古 经典 商业版 引擎">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=420&q=60" alt="三端互通复古商业版版本库展示封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>三端互通·复古经典商业版</h3>
+            <p>包含完整地图、怪物配置与复古掉落曲线，PC 与移动端共用一套配置；内置基础反作弊钩子与日志输出，适合长期稳定运营的经典服。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">三端互通</span><span class="tag">复古</span><span class="tag">长期运营</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">128</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver" data-tags="单职业 三端" data-keywords="单职业 三端 高爆 商业版 脚本">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=420&q=60" alt="单职业高爆商业版版本库脚本资源封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>单职业·高爆节奏商业版</h3>
+            <p>单一职业成长线清晰，装备掉落与强化节奏经过数值校准，配套限时活动与排行榜脚本，适合追求成长效率与团队协作的玩家群体。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">单职业</span><span class="tag">三端互通</span><span class="tag">数值校准</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">96</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver" data-tags="合击 复古" data-keywords="合击 复古 商业版 英雄 引擎">
+          <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=420&q=60" alt="合击复古商业版英雄系统脚本封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>合击复古·英雄搭配商业版</h3>
+            <p>英雄系统与合击技能链完整，包含英雄召唤、技能书掉落与组队增益脚本，兼顾经典手感与移动端操作简化。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">合击</span><span class="tag">复古</span><span class="tag">英雄系统</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">74</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver" data-tags="三端 单职业" data-keywords="三端 单职业 副本 商业版 活动">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=420&q=60" alt="三端单职业副本活动商业版版本库封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>三端单职业·副本活动商业版</h3>
+            <p>多阶段副本与每日活动脚本齐备，支持难度梯度与奖励池配置，活动时间与地图入口均可在后台调整，便于按运营节奏迭代。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">三端互通</span><span class="tag">单职业</span><span class="tag">副本活动</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">112</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver" data-tags="复古 合击" data-keywords="复古 合击 商业版 安全 防护">
+          <img src="https://images.unsplash.com/photo-1470790376778-a9fbc86d70e2?auto=format&fit=crop&w=420&q=60" alt="复古合击安全防护商业版授权源码封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>复古合击·安全防护增强商业版</h3>
+            <p>在经典玩法基础上加强登录校验与异常行为记录，提供多条日志通道和备份脚本建议，适合对数据安全有较高要求的运营团队。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">合击</span><span class="tag">复古</span><span class="tag">安全增强</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">85</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ver" data-tags="三端 复古 单职业" data-keywords="三端 复古 单职业 商业版 数据迁移">
+          <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=420&q=60" alt="三端复古单职业商业版数据迁移方案封面" loading="lazy" width="420" height="300">
+          <div class="body">
+            <h3>三端复古单职业·数据迁移商业版</h3>
+            <p>附带数据结构说明与迁移脚本示例，便于从旧服平滑过渡到新配置；内置分区表建议与导出校验流程，降低迁移过程的数据风险。</p>
+            <div class="row">
+              <div class="left">
+                <span class="tag">三端互通</span><span class="tag">单职业</span><span class="tag">迁移方案</span>
+              </div>
+              <div class="left">
+                <button class="act like" aria-pressed="false">♥ 点赞 <span class="count">63</span></button>
+                <button class="act save" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交付流程 -->
+  <section id="process" class="bg-white" aria-labelledby="procTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Process</span>
+        <h2 id="procTitle">从选版到上线的四步交付</h2>
+        <p>传奇版本库商业版采用标准化交付流程，每一步都有明确产出物，方便团队内部协作与验收。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>需求确认</h3>
+          <p>确定玩法方向、目标终端与预估并发规模，给出引擎与资源配置建议。</p>
+        </div>
+        <div class="step">
+          <h3>授权与取包</h3>
+          <p>签署授权说明并获取对应商业版整包、文档与版本编号，可查更新记录。</p>
+        </div>
+        <div class="step">
+          <h3>部署与校验</h3>
+          <p>按文档完成引擎、数据库与服务端部署，逐项校验登录、地图与脚本触发。</p>
+        </div>
+        <div class="step">
+          <h3>上线与持续跟进</h3>
+          <p>上线前做备份与日志检查，后续版本更新与问题响应按授权周期提供服务。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 版本对比 -->
+  <section id="compare" class="bg-tint" aria-labelledby="cmpTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Compare</span>
+        <h2 id="cmpTitle">免费散装资源与商业版授权对比</h2>
+        <p>选择商业版的核心价值在于可预期的交付质量与长期运维支持，而不是一次性拿到一堆难以验证的文件。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="sr-only">传奇版本库商业版与免费散装资源对比表</caption>
+          <thead>
+            <tr><th scope="col">对比维度</th><th scope="col">免费散装资源</th><th scope="col">传奇版本库商业版</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">授权说明</th><td>来源不明，使用范围模糊</td><td>授权清晰，含版本编号与使用范围</td></tr>
+            <tr><th scope="row">脚本完整度</th><td>常见缺件与逻辑断链</td><td>整包校验，触发关系完整</td></tr>
+            <tr><th scope="row">引擎适配</th><td>依赖个人经验逐项试错</td><td>按主流引擎预适配并提供说明</td></tr>
+            <tr><th scope="row">安全防护</th><td>基本缺失</td><td>登录校验与日志审计模块可用</td></tr>
+            <tr><th scope="row">后续更新</th><td>无</td><td>授权周期内持续更新</td></tr>
+            <tr><th scope="row">技术支持</th><td>论坛自行翻找</td><td>7×12 技术响应与排错文档</td></tr>
+            <tr><th scope="row">部署成本</th><td>时间成本高且难以预估</td><td>流程固定，交付节点可验收</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section id="news" class="bg-white" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">News</span>
+        <h2 id="newsTitle">商业版动态与运维要点</h2>
+        <p>围绕传奇版本库商业版的更新节奏、部署经验与运营观察，整理近期值得关注的内容。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span>12月</span>18</div>
+          <div>
+            <h3>三端互通商业版配置同步机制更新</h3>
+            <p>本次更新统一了 PC 与移动端的配置读取顺序，减少因分辨率差异导致的界面错位，并补充了移动端虚拟按键的适配说明。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span>12月</span>09</div>
+          <div>
+            <h3>复古玩法商业版数值校准参考</h3>
+            <p>整理了一份复古路线的掉落与强化曲线参考区间，帮助运营者在不破坏经典手感的前提下控制成长节奏与资源回收效率。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span>11月</span>27</div>
+          <div>
+            <h3>数据库备份与恢复演练建议</h3>
+            <p>建议每周至少完成一次全量备份与一次恢复演练，并将备份校验结果纳入上线检查清单，避免问题在高峰时段集中暴露。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date" aria-hidden="true"><span>11月</span>15</div>
+          <div>
+            <h3>单职业商业版活动入口统一规划</h3>
+            <p>将分散的活动入口合并为统一面板，降低玩家寻找活动的成本，同时便于运营侧按周期启用或关闭活动内容。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-tint" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">关于传奇版本库商业版的常见问题</h2>
+        <p>以下问题来自长期运营者反馈的重点，涉及授权范围、部署环境与后续维护。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>传奇版本库商业版与普通免费版本的区别是什么？</summary>
+          <p>商业版在授权范围、脚本完整度、引擎稳定性与安全防护上均有提升，并附带部署文档、更新记录与授权周期内的技术响应，适合用于持续运营的服务。</p>
+        </details>
+        <details>
+          <summary>购买后能否用于商业运营？</summary>
+          <p>可以在授权说明标注的范围内用于商业运营，包含三端互通部署与自定义活动配置；超出范围的使用方式需另行确认授权条款。</p>
+        </details>
+        <details>
+          <summary>支持哪些引擎与数据库环境？</summary>
+          <p>支持主流传奇引擎与常见数据库组合，提供标准安装脚本、端口规划建议与迁移说明，部署前可根据团队现有环境做兼容确认。</p>
+        </details>
+        <details>
+          <summary>商业版是否包含后续更新？</summary>
+          <p>授权周期内提供阶段性更新，内容以脚本修正、兼容适配与安全模块增强为主，更新说明会标注适用版本与升级步骤。</p>
+        </details>
+        <details>
+          <summary>部署过程中出现问题如何获得支持？</summary>
+          <p>可通过授权凭证提交问题，技术侧会结合日志与配置信息定位原因，并提供排查步骤与修改建议，必要时协助完成校验。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">获取属于你的商业版授权方案</h2>
+          <p>告诉我们的玩法方向、目标终端与预计规模，我们会给出对应的商业版配置建议与交付周期参考。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="copyLink">复制页面链接</button>
+            <button class="btn btn-ghost" id="shareTip">分享给团队</button>
+          </div>
+        </div>
+        <div class="cta-box">
+          <ul>
+            <li>正版授权说明与版本编号</li>
+            <li>整包脚本与配置文档</li>
+            <li>引擎适配与部署建议</li>
+            <li>授权周期内更新与响应</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="foot-logo">传奇版本库商业版</a>
+        <p style="font-size:.9rem;margin:0 0 .6rem;">专注正版授权源码与长期稳定运营支持，覆盖三端互通、复古经典、单职业与合击等玩法方向，持续整理可交付的商业版本资源。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#advantage">核心优势</a></li>
+          <li><a href="#versions">商业版库</a></li>
+          <li><a href="#process">交付流程</a></li>
+          <li><a href="#compare">版本对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持内容</h3>
+        <ul>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">获取授权</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务说明</h3>
+        <ul>
+          <li>授权范围以授权说明为准</li>
+          <li>7×12 技术响应</li>
+          <li>部署文档随包提供</li>
+          <li>更新日期 2026-12-24</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 传奇版本库商业版 · 正版授权与技术支持</span>
+      <span>关键词：传奇版本库商业版 · 商业版源码 · 传奇引擎授权</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 768) {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* 当前导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = mainNav.querySelectorAll('a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  /* 提示 Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.ver'));
+  var emptyTip = document.getElementById('filterEmpty');
+  var activeFilter = 'all';
+
+  function applyFilter() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function (item) {
+      var tags = item.dataset.tags || '';
+      var kw = item.dataset.keywords || '';
+      var text = (item.textContent || '').toLowerCase();
+      var tagOk = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var kwOk = q === '' || text.indexOf(q) !== -1 || kw.indexOf(q) !== -1;
+      var show = tagOk && kwOk;
+      item.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  items.forEach(function (item) {
+    var like = item.querySelector('.act.like');
+    var save = item.querySelector('.act.save');
+    var countEl = like ? like.querySelector('.count') : null;
+    if (like) {
+      like.addEventListener('click', function () {
+        var on = like.getAttribute('aria-pressed') === 'true';
+        like.setAttribute('aria-pressed', on ? 'false' : 'true');
+        like.classList.toggle('liked', !on);
+        if (countEl) {
+          var n = parseInt(countEl.textContent, 10) || 0;
+          countEl.textContent = on ? n - 1 : n + 1;
+        }
+        showToast(on ? '已取消点赞' : '感谢点赞，已为你记录');
+      });
+    }
+    if (save) {
+      save.addEventListener('click', function () {
+        var on = save.getAttribute('aria-pressed') === 'true';
+        save.setAttribute('aria-pressed', on ? 'false' : 'true');
+        save.classList.toggle('saved', !on);
+        save.textContent = on ? '☆ 收藏' : '★ 已收藏';
+        showToast(on ? '已取消收藏' : '已加入你的商业版收藏夹');
+      });
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('页面链接已复制，可直接发送给团队');
+      }, function () {
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareTip').addEventListener('click', function () {
+    showToast('已生成分享提示，可把本页推荐给运营同事');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
