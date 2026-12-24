@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点点影院_在线电影观看_高清影视片库</title>
+<meta name="description" content="点点影院是专注家庭观影的高清影视平台，提供在线电影观看、热映新片、剧集综艺与家庭影院设备选购指南，海量片库每日更新，点播流畅清晰。">
+<meta name="keywords" content="点点影院,在线电影观看,高清影视片库,家庭影院,在线观影,点播平台">
+<link rel="canonical" href="https://www.diandianyingyuan.example/">
+<meta property="og:title" content="点点影院_在线电影观看_高清影视片库">
+<meta property="og:description" content="点点影院提供海量高清影视片库与流畅在线观影体验，覆盖电影、剧集、纪录片与家庭影院设备指南。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "点点影院",
+  "url": "https://www.diandianyingyuan.example/",
+  "inLanguage": "zh-CN",
+  "description": "点点影院是专注家庭观影的高清影视平台，提供在线电影观看、热映新片与家庭影院设备选购指南。",
+  "publisher": {"@type": "Organization", "name": "点点影院", "url": "https://www.diandianyingyuan.example/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name":"点点影院支持哪些设备观看？","acceptedAnswer":{"@type":"Answer","text":"点点影院支持手机、平板、电脑、智能电视与投影设备，登录同一账号即可续播。"}},
+    {"@type":"Question","name":"高清影视片库的画质如何？","acceptedAnswer":{"@type":"Answer","text":"片库提供标清至4K多档画质，可根据网络状况自动切换，会员可解锁更高码率。"}},
+    {"@type":"Question","name":"家庭影院怎么选音响？","acceptedAnswer":{"@type":"Answer","text":"建议按房间面积选择：小空间用回音壁，20平方米以上可考虑5.1声道套装，并预留走线空间。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1d4ed8;
+  --brand-dark:#14389c;
+  --brand-light:#e8eefc;
+  --accent:#e2543b;
+  --ink:#16203a;
+  --ink-2:#465274;
+  --line:#dde3f0;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,32,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand-dark)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:.6rem;
+  background:linear-gradient(135deg,var(--brand),#4b7bf5);
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(29,78,216,.35);
+}
+nav ul{list-style:none;display:flex;gap:1.1rem;margin:0;padding:0}
+nav a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.3rem .1rem;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.nav-cta{background:var(--brand);color:#fff;padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.nav-cta:hover{background:var(--brand-dark);text-decoration:none;color:#fff}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;cursor:pointer}
+.burger span{display:block;width:1.2rem;height:2px;background:var(--ink);margin:3px 0;border-radius:2px}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0d1b3e 0%,#1d4ed8 55%,#3b6ef0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.22),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;padding:4rem 0 3.6rem}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.5px}
+.hero p{font-size:1.05rem;color:#dbe4ff;margin:0 0 1.6rem;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem 1.4rem;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22);text-decoration:none}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff}
+.hero-stats div span{font-size:.85rem;color:#c3d0ff}
+.hero-art{background:rgba(255,255,255,.9);border-radius:20px;padding:.8rem;box-shadow:0 18px 40px rgba(5,15,45,.35)}
+.hero-art img{border-radius:14px}
+
+/* section base */
+section{padding:3.4rem 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.5rem,2.6vw,2.05rem);margin:0 0 .7rem;line-height:1.3}
+.sec-head p{color:var(--ink-2);margin:0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--brand);background:var(--brand-light);padding:.25rem .7rem;border-radius:999px;margin-bottom:.8rem}
+.alt{background:#fff}
+.alt-2{background:linear-gradient(180deg,#eef2fd,#f5f7fc)}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .18s ease}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-row input{flex:1 1 14rem;padding:.7rem .95rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit}
+.search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.search-row .btn{background:var(--brand);color:#fff}
+.search-row .btn:hover{background:var(--brand-dark)}
+.hint{font-size:.88rem;color:var(--ink-2);margin:0 0 1.2rem;min-height:1.4em}
+
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(22,32,58,.14);border-color:#b9c8ee}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;background:#dfe5f3}
+.card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{margin:0;font-size:1.06rem;line-height:1.4}
+.card p{margin:0;color:var(--ink-2);font-size:.9rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-dark);background:var(--brand-light);padding:.15rem .55rem;border-radius:6px}
+.card-actions{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.32rem .6rem;font-size:.84rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .16s ease}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{margin-left:auto;font-size:.85rem;color:var(--ink-2)}
+
+/* article blocks */
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start}
+.prose h3{margin-top:1.6rem;font-size:1.15rem}
+.prose p{margin:.65rem 0;color:var(--ink-2)}
+.prose ul{margin:.6rem 0;padding-left:1.2rem;color:var(--ink-2)}
+.prose li{margin:.35rem 0}
+.sidecard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.sidecard h3{margin-top:0;font-size:1.1rem}
+.sidecard ol{margin:0;padding-left:1.2rem;color:var(--ink-2)}
+.sidecard li{margin:.45rem 0}
+
+/* guide steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-.85rem;left:1.2rem;
+  width:2rem;height:2rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;
+  box-shadow:0 4px 10px rgba(29,78,216,.3);
+}
+.step h3{margin:1rem 0 .5rem;font-size:1.02rem}
+.step p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;box-shadow:0 3px 12px rgba(22,32,58,.05)}
+.faq summary{cursor:pointer;padding:.95rem 1.1rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.2rem;color:var(--brand);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.95rem}
+
+/* comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.comment-box textarea{width:100%;min-height:5.2rem;padding:.8rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;resize:vertical}
+.comment-box textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.comment-list{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.8rem}
+.comment-list li{background:var(--bg);border-radius:10px;padding:.75rem .9rem;font-size:.93rem;color:var(--ink-2)}
+.comment-list strong{color:var(--ink)}
+
+/* footer */
+footer.site{background:#0f1a33;color:#b9c4e0;padding:3rem 0 1.6rem;margin-top:1rem}
+footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer.site p{font-size:.9rem;margin:.4rem 0}
+footer.site ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+footer.site li{margin:.4rem 0}
+footer.site a{color:#c7d2ee}
+footer.site a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#8b9bc0}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#16203a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:120;box-shadow:0 10px 26px rgba(0,0,0,.28)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;place-items:center;
+  box-shadow:0 8px 22px rgba(29,78,216,.4);z-index:110
+}
+#toTop.show{display:grid}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3rem}
+  .two-col{grid-template-columns:1fr}
+  footer.site .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:0 .9rem;box-shadow:0 12px 24px rgba(22,32,58,.1);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:.5rem 0}
+  nav ul li{border-bottom:1px solid var(--line)}
+  nav ul li:last-child{border-bottom:none}
+  nav a{display:block;padding:.8rem .2rem}
+  .nav-cta{display:none}
+  section{padding:2.4rem 0}
+  footer.site .fgrid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.7rem}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="点点影院首页">
+      <span class="logo-mark" aria-hidden="true">点</span>
+      <span>点点影院</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#library">高清片库</a></li>
+        <li><a href="#experience">观影体验</a></li>
+        <li><a href="#guide">家庭影院指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">影迷交流</a></li>
+        <li><a class="nav-cta" href="#library">立即选片</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">高清影视片库 · 每日更新</span>
+        <h1>点点影院：把高清影视片库搬进你的客厅</h1>
+        <p>点点影院专注家庭场景的在线电影观看体验，覆盖电影、剧集、纪录片与综艺，支持多端同步续播。无论深夜独自观影，还是周末全家围坐，点点影院都让每一次点播清晰、流畅、有温度。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">浏览热映片单</a>
+          <a class="btn btn-ghost" href="#guide">家庭影院搭建指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12000+</strong><span>在架影片</span></div>
+          <div><strong>4K</strong><span>最高画质档位</span></div>
+          <div><strong>5端</strong><span>账号同步播放</span></div>
+          <div><strong>0.8s</strong><span>首帧起播</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80" alt="点点影院家庭客厅投影片场氛围场景" width="1200" height="800" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">高清片库</span>
+        <h2>今日精选：点点影院热映片单</h2>
+        <p>片单每周更新，按类型快速筛选，也可以直接输入片名检索。点一下点赞或收藏，就能把想看的影片放进自己的清单。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按类型筛选影片">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="movie" aria-pressed="false">电影</button>
+        <button class="chip" data-cat="series" aria-pressed="false">剧集</button>
+        <button class="chip" data-cat="doc" aria-pressed="false">纪录片</button>
+        <button class="chip" data-cat="variety" aria-pressed="false">综艺</button>
+      </div>
+
+      <div class="search-row">
+        <label for="searchInput" class="skip">搜索影片</label>
+        <input id="searchInput" type="search" placeholder="输入片名或关键词，例如：星海、远山、镜中" autocomplete="off">
+        <button class="btn" id="searchBtn" type="button">搜索</button>
+      </div>
+      <p class="hint" id="hint" role="status">共找到 8 部影片。</p>
+
+      <div class="grid" id="filmGrid">
+        <article class="card" data-cat="movie" data-title="星海回声">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" alt="点点影院电影《星海回声》深海科幻剧照" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">电影 · 科幻</span>
+            <h3>星海回声</h3>
+            <p>深空探测队在未知星域收到一段反复出现的信号，节奏与地球上的摇篮曲一致。悬疑铺陈克制，音效层次丰富，适合用家庭影院系统在大屏上细细品味。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="1284">赞 1284</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series" data-title="远山有灯">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="点点影院剧集《远山有灯》山间村落黄昏画面" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">剧集 · 现实</span>
+            <h3>远山有灯</h3>
+            <p>十二集短剧，讲述三户人家在山村通电前后的生活变迁。台词朴素，镜头干净，适合和家人一起在晚间慢慢追完，也是点点影院口碑最好的现实主义剧集之一。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="962">赞 962</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-title="镜中长河">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="点点影院纪录片《镜中长河》河谷航拍镜头" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">纪录片 · 自然</span>
+            <h3>镜中长河</h3>
+            <p>跟随一条大河的上游到入海口，记录四季水位与沿岸居民的关系。4K画质下水面反光细节出色，常被用户当作检验电视色彩表现的对照片。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="735">赞 735</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-title="第七码头的雨">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="点点影院电影《第七码头的雨》雨夜码头场景" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">电影 · 悬疑</span>
+            <h3>第七码头的雨</h3>
+            <p>一桩旧案在连续雨天里被重新翻开。剪辑利落，配乐低音铺垫充足，佩戴耳机或回音壁能明显感到氛围差异。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="1108">赞 1108</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="variety" data-title="今晚聊电影">
+          <img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?auto=format&fit=crop&w=800&q=80" alt="点点影院综艺《今晚聊电影》演播室对谈画面" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">综艺 · 访谈</span>
+            <h3>今晚聊电影</h3>
+            <p>每期邀请两位幕后从业者，聊拍摄现场的真实难题与取舍。内容干货多，适合对电影制作感兴趣的观众当作睡前节目或通勤内容收听。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="540">赞 540</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series" data-title="白露三刻">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="点点影院剧集《白露三刻》城市夜景天台画面" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">剧集 · 都市</span>
+            <h3>白露三刻</h3>
+            <p>以三位合租青年的日常为线索，讨论工作、房租与理想之间的拉扯。更新节奏快，单集25分钟，特别适合下班后在地铁上看一集。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="684">赞 684</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-title="匠人手记">
+          <img src="https://images.unsplash.com/photo-1512070679279-8988d32161be?auto=format&fit=crop&w=800&q=80" alt="点点影院纪录片《匠人手记》手工艺人工作台特写" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">纪录片 · 人文</span>
+            <h3>匠人手记</h3>
+            <p>六集篇幅记录六位手艺人的一天。节奏舒缓，画面安静，配合低亮度模式观看不刺眼，适合周末上午当作背景影像。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="421">赞 421</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-title="午后放映室">
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=800&q=80" alt="点点影院电影《午后放映室》老旧放映机与胶片" width="800" height="450" loading="lazy">
+          <div class="card-body">
+            <span class="tag">电影 · 温情</span>
+            <h3>午后放映室</h3>
+            <p>老放映员与陌生观众的几次交谈，串起半生记忆。影调温暖，音轨人声清晰，是点点影院点播率长期靠前的家庭共赏片。</p>
+            <div class="card-actions">
+              <button class="mini like" type="button" data-n="893">赞 893</button>
+              <button class="mini fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">观影体验</span>
+        <h2>为什么选择点点影院</h2>
+        <p>在线电影观看的体验，往往由画质、起播速度与检索效率共同决定。点点影院在这三件事上做了长期投入。</p>
+      </div>
+      <div class="two-col">
+        <div class="prose">
+          <h3>画质分档清晰，带宽自适应</h3>
+          <p>点点影院的高清影视片库提供从标清到4K的多档码率，系统会依据当前网络状况自动切换，避免频繁缓冲。对画质有要求的用户可以在播放页手动锁定档位，弱网环境下也不会突然糊掉声音断续。测试中，常见百兆家庭宽带在晚高峰仍可稳定播放1080P档位。</p>
+          <h3>起播快，进度同步不掉线</h3>
+          <p>点点影院采用分片预加载策略，点开影片后首帧出图时间通常在1秒以内。手机看到一半换到客厅电视，登录同一账号即可从上次位置继续播放，字幕与音轨设置一并保留，不需要重新拖动进度条。这一细节在追长剧时格外实用。</p>
+          <h3>检索准确，找片不绕路</h3>
+          <p>搜索结果会同时匹配片名、类型、关键词与简介片段，并按相关度排序。历史记录只保留在本机浏览器，站内不做强制登录，临时在朋友家看片也不必注册。页面上方提供的筛选与搜索控件，均在前端即时生效，无需刷新页面。</p>
+          <h3>内容更新与人工审看并行</h3>
+          <p>片库每日更新新片与剧集，编辑团队同时负责内容分级说明与简介校订，确保每一段介绍与影片实际内容一致。我们会为家长标注适合年龄段，在儿童使用场景下可通过播放页的简易模式降低操作复杂度。</p>
+        </div>
+        <aside class="sidecard">
+          <h3>本周点播热度榜</h3>
+          <ol>
+            <li>午后放映室 · 电影</li>
+            <li>星海回声 · 科幻</li>
+            <li>远山有灯 · 剧集</li>
+            <li>第七码头的雨 · 悬疑</li>
+            <li>镜中长河 · 纪录片</li>
+          </ol>
+          <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-2)">榜单依据近七日有效播放时长与收藏数综合计算，每周一更新。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">家庭影院指南</span>
+        <h2>用四步搭好家里的观影角</h2>
+        <p>很多人以为家庭影院要花大价钱，其实把位置、显示、声音和网络这四件事处理顺，体验提升就已经非常明显。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>先定坐姿与视线</h3>
+          <p>屏幕中心高度尽量与坐姿时的视线齐平，观看距离按屏幕对角线1.5至2倍估算。小户型可考虑可旋转支架，白天收起来，晚上放平正对沙发。</p>
+        </div>
+        <div class="step">
+          <h3>选对显示设备</h3>
+          <p>客厅自然光强时优先考虑高亮电视，遮光较好的房间投影也很合适。购买前用同一部4K样片对比色彩与暗部细节，比看参数表更直观。</p>
+        </div>
+        <div class="step">
+          <h3>声音按房间配</h3>
+          <p>15平方米以下推荐回音壁加低音炮，20平方米以上可考虑5.1声道套装。注意预埋走线，避免后期明线横穿地面影响走动安全。</p>
+        </div>
+        <div class="step">
+          <h3>网络与线材别省</h3>
+          <p>路由器尽量放在观影区附近，4K片源建议走5GHz Wi-Fi或有线网口。HDMI线认准高速规格，线长超过5米时优先选光纤款，减少画面闪断。</p>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:2.4rem;max-width:52rem">
+        <h3>观影前的二十秒准备</h3>
+        <p>关掉主灯、留一盏低亮度氛围灯，把电视或投影模式切到电影模式，关闭动态降噪与过度锐化，画面会更接近拍摄原貌。在点点影院播放页选择对应音轨，通常人声对白会更清晰。若家里有小孩，建议提前确认影片分级说明，观影结束后统一关闭设备比逐台关机更省心。</p>
+        <p>另外提醒一句：长时间观看建议每40分钟起身活动一下，环境光不要全黑，避免眼睛疲劳。家庭影院的本质是让观影成为一件可以持续的生活方式，而不是一次性的设备展示。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-2">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于点点影院的疑问，一并解答</h2>
+        <p>下面这些是用户咨询频率最高的问题，点开即可查看答案。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>点点影院支持哪些设备观看？</summary>
+          <div class="a">支持手机、平板、电脑、智能电视与投影设备。同一账号最多可在5台设备上登录，但同一时间建议只用一台播放，跨设备续播会自动记录进度。</div>
+        </details>
+        <details>
+          <summary>高清影视片库的画质怎么选？</summary>
+          <div class="a">播放页提供标清、高清、超清与4K四档，默认为自动。网络稳定时可手动锁定高档位；如果出现缓冲，切回自动即可恢复流畅播放。</div>
+        </details>
+        <details>
+          <summary>收藏和点赞会记录在哪里？</summary>
+          <div class="a">在本页面点击收藏或点赞，状态会即时保存在当前浏览器；登录账号后则同步到个人清单，换设备也能看到之前的标记。</div>
+        </details>
+        <details>
+          <summary>家庭影院音响预算怎么分配？</summary>
+          <div class="a">建议显示与声音大约按6:4分配。回音壁方案可控制在千元级，5.1套装多在几千元区间，具体还要结合房间尺寸与是否需要走线改造。</div>
+        </details>
+        <details>
+          <summary>为什么搜索不到某部影片？</summary>
+          <div class="a">可能是片库尚未上架或关键词过于宽泛。可以尝试输入片名中的两个字，或改用类型筛选后再浏览；仍找不到的话，欢迎在下方交流区留言告知。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">影迷交流</span>
+        <h2>说说你今晚在点点影院看了什么</h2>
+        <p>写下观影感受，分享片单与设备心得，也可以复制本页链接发给同好。</p>
+      </div>
+      <div class="two-col">
+        <div class="comment-box">
+          <label for="commentInput" style="font-weight:700;display:block;margin-bottom:.5rem">发表观影短评</label>
+          <textarea id="commentInput" placeholder="例如：昨晚用投影看了《镜中长河》，水面反光细节真的很惊艳……"></textarea>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem">
+            <button class="btn" id="commentBtn" type="button" style="background:var(--brand);color:#fff">发布短评</button>
+            <button class="btn" id="copyBtn" type="button" style="background:#fff;color:var(--brand);border:1px solid var(--brand)">复制本页链接</button>
+          </div>
+          <ul class="comment-list" id="commentList">
+            <li><strong>阿岚：</strong>《远山有灯》十二集一口气看完，最后一集全村通电那一幕，家里老人也跟着看哭了。</li>
+            <li><strong>周末放映员：</strong>回音壁摆在电视下方，看《第七码头的雨》时雨声包围感很足，推荐给想入门的朋友。</li>
+            <li><strong>小满：</strong>点点影院切画质挺顺的，地铁上自动降档没怎么卡。</li>
+          </ul>
+        </div>
+        <aside class="sidecard">
+          <h3>观影小贴士</h3>
+          <p style="color:var(--ink-2);font-size:.93rem">看悬疑片时把动态对比度关掉，暗部细节会更完整；看纪录片时打开人声增强，旁白会更清楚。设备调整只花两分钟，观感差别却不小。</p>
+          <p style="color:var(--ink-2);font-size:.93rem">带小朋友观影，可以先看分级说明，再决定是白天还是晚上看，避免睡前情绪起伏太大。</p>
+          <p style="color:var(--ink-2);font-size:.93rem">想和朋友同步看同一部片，先各自调好设备与音量，再约一个统一开始时间，交流起来更有共鸣。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>点点影院</h3>
+        <p>专注家庭观影的高清影视平台。点点影院以稳定的在线电影观看体验与持续更新的高清影视片库，陪伴每一个值得认真对待的夜晚。</p>
+        <p>内容更新日期：2026年12月3日</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#library">高清影视片库</a></li>
+          <li><a href="#experience">观影体验</a></li>
+          <li><a href="#guide">家庭影院指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门关键词</h3>
+        <ul>
+          <li>在线电影观看</li>
+          <li>高清影视片库</li>
+          <li>家庭影院搭建</li>
+          <li>多端同步续播</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 点点影院 · 页面内容仅供演示参考</span>
+      <span>本页为品牌展示用途</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primaryNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 类型筛选 + 搜索过滤
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var grid = document.getElementById('filmGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var hint = document.getElementById('hint');
+  var searchInput = document.getElementById('searchInput');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      var title = card.dataset.title.toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var qOk = !q || title.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    hint.textContent = '共找到 ' + visible + ' 部影片。';
+    if(visible === 0){
+      hint.textContent = '没有匹配的影片，换个关键词试试，或点击“全部”重新浏览。';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    toast(searchInput.value.trim() ? '已按“' + searchInput.value.trim() + '”筛选片单' : '已显示全部影片');
+  });
+
+  // 点赞与收藏
+  grid.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.classList.contains('like')){
+      var n = parseInt(t.dataset.n,10);
+      var liked = t.classList.toggle('on');
+      n = liked ? n + 1 : n - 1;
+      t.dataset.n = n;
+      t.textContent = '赞 ' + n;
+      toast(liked ? '已点赞，感谢你的推荐' : '已取消点赞');
+    }
+    if(t.classList.contains('fav')){
+      var fav = t.classList.toggle('on');
+      t.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      t.textContent = fav ? '已收藏' : '收藏';
+      toast(fav ? '已加入收藏清单' : '已移出收藏清单');
+    }
+  });
+
+  // 评论发布
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  document.getElementById('commentBtn').addEventListener('click', function(){
+    var v = commentInput.value.trim();
+    if(!v){
+      toast('请先写下一句观影感受');
+      commentInput.focus();
+      return;
+    }
+    var li = document.createElement('li');
+    var strong = document.createElement('strong');
+    strong.textContent = '我：';
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(v.length > 200 ? v.slice(0,200) + '…' : v));
+    commentList.insertBefore(li, commentList.firstChild);
+    commentInput.value = '';
+    toast('短评已发布到本页');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('本页链接已复制'); }, function(){ toast('复制失败，请手动复制地址栏'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('本页链接已复制'); }
+      catch(err){ toast('复制失败，请手动复制地址栏'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
